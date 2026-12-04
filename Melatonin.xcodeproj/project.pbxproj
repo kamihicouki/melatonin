@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0944E5B92FEBACA835DDB573 /* BrightnessSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE6690C5E8FA14E20148EF1 /* BrightnessSession.swift */; };
+		0EC08E0CD751A58C4F583275 /* MacHardware.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B236A2C8181921ED65A1076 /* MacHardware.swift */; };
+		17F4266CA5C8FED0146690CA /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F552E24674122F1ED4B1C859 /* Copy.swift */; };
+		332BE2C17A1A589EED9A6B23 /* BrightnessRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE4FD0154C5F7CD3CF57CB5 /* BrightnessRules.swift */; };
+		3DE30DFB1782D24A422C4C09 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D699EAB9D719727F478EDBC9 /* InfoPlist.strings */; };
+		4AFBB627D1E79A972182C22E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8653752608F093FB1A5DA860 /* Localizable.strings */; };
+		B55669D1C4CF4C2937C9618B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 578FF7A288F9BF76CB116E11 /* Assets.xcassets */; };
+		D1A75D6F6B86F578820E8E59 /* MelatoninApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7C9A59B69326A02BA1831D /* MelatoninApp.swift */; };
+		F59757A353859B0B126E0324 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D851B602C8A2129B6D1C5FAC /* RulesView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		13CCA30322E751B3F96862B1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		15E84B645FF2F903E60D092A /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2B236A2C8181921ED65A1076 /* MacHardware.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacHardware.swift; sourceTree = "<group>"; };
+		2D3FAB020792CA9B0D71AB24 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		35826ED4991CCB8909E427CE /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4D6759904FEF5A1DC2FED8C4 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		4EB53376540D04973A71B3CC /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		578FF7A288F9BF76CB116E11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		60D97FC1FDA5B92CA0D46639 /* Melatonin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Melatonin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DF723E71578166C1C2D4C9D /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		803CEF37A8C9A37A72EAF4A1 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		914F938DFCFCF315B365D840 /* LidNotifications.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LidNotifications.h; sourceTree = "<group>"; };
+		9AA6CB1F8248CEB74FB1455B /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BD519455B3C056A81947AA0E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C5215B16537A0115351941C6 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C794FDAD74CFE4EBA49CE571 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		CB8FDE5DB336D4FFFDCD2ACB /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		CEE4FD0154C5F7CD3CF57CB5 /* BrightnessRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessRules.swift; sourceTree = "<group>"; };
+		D04C55AC0A2C8D6E32784C2D /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D851B602C8A2129B6D1C5FAC /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		D8CAA502001CDC9C84389E58 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E07ADAF555EEB3CD0355FBC8 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E90FDA87BE4640BB3A693189 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		ED7C9A59B69326A02BA1831D /* MelatoninApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MelatoninApp.swift; sourceTree = "<group>"; };
+		F2FBC15AC6103AC4652A21A5 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F552E24674122F1ED4B1C859 /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
+		FAE6690C5E8FA14E20148EF1 /* BrightnessSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessSession.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		26E40417F30D1E738694EF57 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CEE4FD0154C5F7CD3CF57CB5 /* BrightnessRules.swift */,
+				FAE6690C5E8FA14E20148EF1 /* BrightnessSession.swift */,
+				F552E24674122F1ED4B1C859 /* Copy.swift */,
+				914F938DFCFCF315B365D840 /* LidNotifications.h */,
+				2B236A2C8181921ED65A1076 /* MacHardware.swift */,
+				ED7C9A59B69326A02BA1831D /* MelatoninApp.swift */,
+				D851B602C8A2129B6D1C5FAC /* RulesView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		951FBB19AA1B6829D9E876EB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				60D97FC1FDA5B92CA0D46639 /* Melatonin.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B9C7AA2F05C3B8C514B0FCAB = {
+			isa = PBXGroup;
+			children = (
+				E193B6B47247839EF6D963EA /* Resources */,
+				26E40417F30D1E738694EF57 /* Sources */,
+				951FBB19AA1B6829D9E876EB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E193B6B47247839EF6D963EA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				578FF7A288F9BF76CB116E11 /* Assets.xcassets */,
+				D699EAB9D719727F478EDBC9 /* InfoPlist.strings */,
+				8653752608F093FB1A5DA860 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DD8E13A1164990C1920D3CD3 /* Melatonin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C8646693FE194F13804FA3DE /* Build configuration list for PBXNativeTarget "Melatonin" */;
+			buildPhases = (
+				61BAAC0F6FCAD0F6609021E4 /* Sources */,
+				ECEE50FF0B6C6CCF02EE264A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Melatonin;
+			packageProductDependencies = (
+			);
+			productName = Melatonin;
+			productReference = 60D97FC1FDA5B92CA0D46639 /* Melatonin.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		23DF81942B809168A3C53AD5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					DD8E13A1164990C1920D3CD3 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 8E9A8C76BEFD146BFCD4E352 /* Build configuration list for PBXProject "Melatonin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+				es,
+				fr,
+				ja,
+				ko,
+				"pt-BR",
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = B9C7AA2F05C3B8C514B0FCAB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DD8E13A1164990C1920D3CD3 /* Melatonin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ECEE50FF0B6C6CCF02EE264A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B55669D1C4CF4C2937C9618B /* Assets.xcassets in Resources */,
+				3DE30DFB1782D24A422C4C09 /* InfoPlist.strings in Resources */,
+				4AFBB627D1E79A972182C22E /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		61BAAC0F6FCAD0F6609021E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				332BE2C17A1A589EED9A6B23 /* BrightnessRules.swift in Sources */,
+				0944E5B92FEBACA835DDB573 /* BrightnessSession.swift in Sources */,
+				17F4266CA5C8FED0146690CA /* Copy.swift in Sources */,
+				0EC08E0CD751A58C4F583275 /* MacHardware.swift in Sources */,
+				D1A75D6F6B86F578820E8E59 /* MelatoninApp.swift in Sources */,
+				F59757A353859B0B126E0324 /* RulesView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		8653752608F093FB1A5DA860 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				E07ADAF555EEB3CD0355FBC8 /* de */,
+				13CCA30322E751B3F96862B1 /* en */,
+				35826ED4991CCB8909E427CE /* es */,
+				9AA6CB1F8248CEB74FB1455B /* fr */,
+				15E84B645FF2F903E60D092A /* ja */,
+				D8CAA502001CDC9C84389E58 /* ko */,
+				C794FDAD74CFE4EBA49CE571 /* pt-BR */,
+				4EB53376540D04973A71B3CC /* zh-Hans */,
+				CB8FDE5DB336D4FFFDCD2ACB /* zh-Hant */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		D699EAB9D719727F478EDBC9 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6DF723E71578166C1C2D4C9D /* de */,
+				BD519455B3C056A81947AA0E /* en */,
+				D04C55AC0A2C8D6E32784C2D /* es */,
+				F2FBC15AC6103AC4652A21A5 /* fr */,
+				C5215B16537A0115351941C6 /* ja */,
+				2D3FAB020792CA9B0D71AB24 /* ko */,
+				E90FDA87BE4640BB3A693189 /* pt-BR */,
+				803CEF37A8C9A37A72EAF4A1 /* zh-Hans */,
+				4D6759904FEF5A1DC2FED8C4 /* zh-Hant */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		076B6583E5BC446AB58B415B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Melatonin;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.solutus.melatonin;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/LidNotifications.h;
+			};
+			name = Debug;
+		};
+		4AE31549A3D9C776EF9CDBD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Melatonin;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.solutus.melatonin;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/LidNotifications.h;
+			};
+			name = Release;
+		};
+		516FA6B2DD3DB6ED2EA6119A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.3.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FE3D6E20F0B5641C2194BDD0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.3.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8E9A8C76BEFD146BFCD4E352 /* Build configuration list for PBXProject "Melatonin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				516FA6B2DD3DB6ED2EA6119A /* Debug */,
+				FE3D6E20F0B5641C2194BDD0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8646693FE194F13804FA3DE /* Build configuration list for PBXNativeTarget "Melatonin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				076B6583E5BC446AB58B415B /* Debug */,
+				4AE31549A3D9C776EF9CDBD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 23DF81942B809168A3C53AD5 /* Project object */;
+}
