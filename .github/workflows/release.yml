@@ -1,0 +1,83 @@
+name: macOS release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and package
+    runs-on: macos-15
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: ./test.zsh
+      - name: Build unsigned-distribution preview
+        id: package
+        shell: zsh {0}
+        run: |
+          set -euo pipefail
+          version=$(plutil -extract CFBundleShortVersionString raw AppInfo.plist)
+          [[ "$version" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ]]
+          release_dir="$RUNNER_TEMP/melatonin-release"
+          ./build-local.zsh "$release_dir"
+          mkdir -p release
+          ditto -c -k --keepParent "$release_dir/Melatonin.app" "release/Melatonin-$version-macOS-arm64.zip"
+          (cd release && shasum -a 256 "Melatonin-$version-macOS-arm64.zip" > SHA256SUMS.txt)
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: melatonin-macos
+          path: release/
+          if-no-files-found: error
+
+  github-release:
+    name: Publish GitHub prerelease
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: melatonin-macos
+          path: release
+      - name: Publish version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          asset="release/Melatonin-$VERSION-macOS-arm64.zip"
+          (cd release && sha256sum -c SHA256SUMS.txt)
+
+          matches=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 5 --json tagName,isDraft --jq ".[] | select(.tagName == \"$tag\") | .isDraft")
+          if [[ "$matches" == false ]]; then
+            printf 'Release %s already exists. Bump the version to publish a new build.\n' "$tag"
+            exit 0
+          fi
+          if [[ "$matches" != true ]]; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Melatonin $VERSION" --prerelease --draft \
+              --notes 'Developer preview for Apple silicon MacBooks with macOS 13 or later. The ZIP contains an ad hoc-signed build without Apple notarization. Verify the download with SHA256SUMS.txt or build the app locally from the source for this tag.'
+          fi
+
+          target=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
+          [[ "$target" == "$GITHUB_SHA" ]] || { printf 'Draft %s belongs to another commit.\n' "$tag" >&2; exit 1; }
+          gh release upload "$tag" "$asset" release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
