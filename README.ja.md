@@ -2,6 +2,10 @@
 
 MacBookの内蔵ディスプレイを、設定した条件で輝度0%にするメニューバーアプリです。最後の条件が解除されると、最初に保存した輝度へ戻します。
 
+## 対象ユーザー
+
+[アンフェタミン（Amphetamine）](https://apps.apple.com/jp/app/amphetamine/id937984704)で、MacBookのふたを閉じたまま処理を続けたい人向けのアプリです。AmphetamineがMac本体のスリープを防ぎ、メラトニンはルールに応じて内蔵画面の輝度を0%にし、最後の条件が外れると元に戻します。メラトニンは独立したプロジェクトで、ほかの方法でMacを起動したままにする環境でも使えます。
+
 ## ルールを設定する
 
 | ルール | 輝度を0%にする条件 | 条件が外れるタイミング |
@@ -33,6 +37,6 @@ Apple Silicon搭載MacBook向け、macOS 13以降を対象にビルドします�
 
 ## 配布
 
-Apple Siliconの内蔵画面のハードウェア輝度を操作するため、現在の実装はmacOSの非公開DisplayServicesを利用します。Mac App Storeの審査では公開APIが必要なため、このビルドはローカル検証用です。配布用のDeveloper ID署名とAppleの公証は付いていません。
+Apple Siliconの内蔵画面のハードウェア輝度を操作するため、現在の実装はmacOSの非公開DisplayServicesを利用します。[GitHub Releases](https://github.com/kamihicouki/melatonin/releases)で検証版を配布しています。ZIP内のアプリには開発用のアドホック署名が付いています。Mac App Storeでの配布には、公開APIに対応したビルドが必要です。
 
 GitHub ReleasesとMac App Storeのワークフローは [配布手順](Docs/Distribution.md) を参照してください。
