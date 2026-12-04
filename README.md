@@ -28,3 +28,5 @@ open ./build/Melatonin.app
 ```
 
 For Xcode, open `Melatonin.xcodeproj`. The source, artwork and translations are available under the [MIT license](LICENSE). See the [localized setup and product copy](Docs/Release-copy.md) for additional languages.
+
+See [distribution](Docs/Distribution.md) for the GitHub and Mac App Store release workflows (Japanese).
