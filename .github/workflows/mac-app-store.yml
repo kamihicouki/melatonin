@@ -1,0 +1,49 @@
+name: Mac App Store submission
+
+on:
+  push:
+    branches: [main]
+    paths: [AppInfo.plist]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melatonin-mac-app-store
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Build and submit for App Review
+    if: github.ref == 'refs/heads/main' && vars.MAC_APP_STORE_ENABLED == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: mac-app-store
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the store target
+        run: ./Tools/build-app-store.zsh --check-target
+      - run: ./test.zsh
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
+        with:
+          ruby-version: '3.3'
+      - name: Install fastlane
+        run: gem install fastlane --version 2.242.0 --no-document
+      - name: Archive, verify and sign package
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          APP_STORE_CERTIFICATES_BASE64: ${{ secrets.APP_STORE_CERTIFICATES_BASE64 }}
+          APP_STORE_CERTIFICATES_PASSWORD: ${{ secrets.APP_STORE_CERTIFICATES_PASSWORD }}
+          APP_STORE_PROFILE_BASE64: ${{ secrets.APP_STORE_PROFILE_BASE64 }}
+        run: ./Tools/build-app-store.zsh "$RUNNER_TEMP/melatonin-store"
+      - name: Upload and submit
+        env:
+          CI: 'true'
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_BASE64: ${{ secrets.ASC_KEY_BASE64 }}
+          STORE_OUTPUT: ${{ runner.temp }}/melatonin-store
+        run: fastlane submit_store

@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - run: ./test.zsh
-      - name: Build unsigned-distribution preview
+      - name: Build ad hoc-signed preview
         id: package
         shell: zsh {0}
         run: |
@@ -66,15 +66,24 @@ jobs:
           asset="release/Melatonin-$VERSION-macOS-arm64.zip"
           (cd release && sha256sum -c SHA256SUMS.txt)
 
-          matches=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 5 --json tagName,isDraft --jq ".[] | select(.tagName == \"$tag\") | .isDraft")
-          if [[ "$matches" == false ]]; then
-            printf 'Release %s already exists. Bump the version to publish a new build.\n' "$tag"
-            exit 0
-          fi
-          if [[ "$matches" != true ]]; then
+          if metadata=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft 2>&1); then
+            if [[ "$(jq -r .isDraft <<< "$metadata")" == false ]]; then
+              printf 'Release %s already exists. Bump the version to publish a new build.\n' "$tag"
+              exit 0
+            fi
+          elif [[ "$metadata" == 'release not found' ]]; then
+            if tag_ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha 2>&1); then
+              [[ "$tag_ref" == "$GITHUB_SHA" ]] || { printf 'Tag %s belongs to another commit.\n' "$tag" >&2; exit 1; }
+            elif [[ "$tag_ref" != *'HTTP 404'* ]]; then
+              printf '%s\n' "$tag_ref" >&2
+              exit 1
+            fi
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "Melatonin $VERSION" --prerelease --draft \
               --notes 'Developer preview for Apple silicon MacBooks with macOS 13 or later. The ZIP contains an ad hoc-signed build without Apple notarization. Verify the download with SHA256SUMS.txt or build the app locally from the source for this tag.'
+          else
+            printf '%s\n' "$metadata" >&2
+            exit 1
           fi
 
           target=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
