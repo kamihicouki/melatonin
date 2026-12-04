@@ -4,6 +4,10 @@ Melatonin is a macOS menu bar app that dims your MacBook’s built-in display to
 
 [日本語](README.ja.md) · [Downloads](https://github.com/kamihicouki/melatonin/releases) · [Issues](https://github.com/kamihicouki/melatonin/issues)
 
+## Who it’s for
+
+Melatonin is built for people who use [Amphetamine](https://apps.apple.com/app/amphetamine/id937984704) to keep a MacBook awake with the lid closed. Amphetamine manages sleep, and Melatonin sets the built-in display to 0% when a rule applies and restores the original brightness when the last rule stops applying. Melatonin is an independent project and works with other setups that keep the Mac awake.
+
 ## Rules
 
 - **When the lid closes.** Applies if the Mac is configured to stay awake with the lid closed.
