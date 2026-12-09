@@ -34,10 +34,19 @@ enum HardwareError: LocalizedError {
 final class DisplayServicesHardware: BrightnessHardware {
     private typealias ReadBrightness = @convention(c) (CGDirectDisplayID, UnsafeMutablePointer<Float>) -> Int32
     private typealias WriteBrightness = @convention(c) (CGDirectDisplayID, Float) -> Int32
+    private typealias RegisterBrightnessNotifications =
+        @convention(c) (CGDirectDisplayID, UnsafeMutableRawPointer?, CFNotificationCallback) -> Int32
+    private typealias UnregisterBrightnessNotifications =
+        @convention(c) (CGDirectDisplayID, UnsafeMutableRawPointer?) -> Int32
 
     private let framework: UnsafeMutableRawPointer?
     private let getBrightness: ReadBrightness?
     private let setBrightness: WriteBrightness?
+    private let registerNotifications: RegisterBrightnessNotifications?
+    private let unregisterNotifications: UnregisterBrightnessNotifications?
+    private var observedDisplayID: CGDirectDisplayID?
+
+    var onBrightnessChange: (() -> Void)?
 
     init() {
         framework = dlopen(
@@ -49,13 +58,20 @@ final class DisplayServicesHardware: BrightnessHardware {
                 .map { unsafeBitCast($0, to: ReadBrightness.self) }
             setBrightness = dlsym(framework, "DisplayServicesSetBrightness")
                 .map { unsafeBitCast($0, to: WriteBrightness.self) }
+            registerNotifications = dlsym(framework, "DisplayServicesRegisterForBrightnessChangeNotifications")
+                .map { unsafeBitCast($0, to: RegisterBrightnessNotifications.self) }
+            unregisterNotifications = dlsym(framework, "DisplayServicesUnregisterForBrightnessChangeNotifications")
+                .map { unsafeBitCast($0, to: UnregisterBrightnessNotifications.self) }
         } else {
             getBrightness = nil
             setBrightness = nil
+            registerNotifications = nil
+            unregisterNotifications = nil
         }
     }
 
     deinit {
+        stopObserving()
         if let framework { dlclose(framework) }
     }
 
@@ -85,6 +101,34 @@ final class DisplayServicesHardware: BrightnessHardware {
         guard let setBrightness else { throw HardwareError.unavailable }
         let result = setBrightness(panel.id, value)
         guard result == 0 else { throw HardwareError.write(result) }
+    }
+
+    @discardableResult
+    func observeBrightness(of panel: Panel?) -> Bool {
+        guard let panel else {
+            stopObserving()
+            return false
+        }
+        if observedDisplayID == panel.id { return true }
+        stopObserving()
+        guard let registerNotifications else { return false }
+        let observer = Unmanaged.passUnretained(self).toOpaque()
+        let result = registerNotifications(panel.id, observer) { _, observer, _, _, _ in
+            guard let observer else { return }
+            let hardware = Unmanaged<DisplayServicesHardware>.fromOpaque(observer).takeUnretainedValue()
+            DispatchQueue.main.async { [weak hardware] in
+                hardware?.onBrightnessChange?()
+            }
+        }
+        guard result == 0 else { return false }
+        observedDisplayID = panel.id
+        return true
+    }
+
+    func stopObserving() {
+        guard let displayID = observedDisplayID else { return }
+        observedDisplayID = nil
+        _ = unregisterNotifications?(displayID, Unmanaged.passUnretained(self).toOpaque())
     }
 }
 

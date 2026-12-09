@@ -17,8 +17,13 @@ final class MelatoninModel: ObservableObject {
     private let brightness: BrightnessSession
     private let logger = Logger(subsystem: "jp.solutus.melatonin", category: "brightness")
     private let retryDelays: [TimeInterval] = [0.25, 0.5, 1, 2, 4, 8]
+    private let enforcementCooldown: TimeInterval = 0.05
+    private let observedGuardInterval: TimeInterval = 2.0
+    private let fallbackGuardInterval: TimeInterval = 0.5
     private var retryTimer: Timer?
     private var topologyTimer: Timer?
+    private var guardTimer: Timer?
+    private var lastEnforcementWrite: TimeInterval = 0
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var isSleeping = false
 
@@ -38,11 +43,15 @@ final class MelatoninModel: ObservableObject {
 
         loginEnabled = SMAppService.mainApp.status == .enabled
         sensor.onChange = { [weak self] in self?.refresh() }
+        hardware.onBrightnessChange = { [weak self] in self?.brightnessChanged() }
         let workspace = NSWorkspace.shared.notificationCenter
         observe(NSWorkspace.willSleepNotification, on: workspace) { [weak self] in
             self?.isSleeping = true
             self?.topologyTimer?.invalidate()
+            self?.topologyTimer = nil
             self?.retryTimer?.invalidate()
+            self?.retryTimer = nil
+            self?.stopMonitoringBrightness()
         }
         observe(NSWorkspace.didWakeNotification, on: workspace) { [weak self] in
             self?.isSleeping = false
@@ -58,12 +67,16 @@ final class MelatoninModel: ObservableObject {
             self?.loginEnabled = SMAppService.mainApp.status == .enabled
         }
         observe(NSApplication.willTerminateNotification, on: .default) { [weak self] in
+            self?.stopMonitoringBrightness()
             self?.brightness.restoreBeforeQuit()
         }
         updateDisplays()
     }
 
     deinit {
+        retryTimer?.invalidate()
+        topologyTimer?.invalidate()
+        stopMonitoringBrightness()
         for (center, observer) in observers { center.removeObserver(observer) }
     }
 
@@ -144,7 +157,9 @@ final class MelatoninModel: ObservableObject {
     private func topologyChanged() {
         guard !isSleeping else { return }
         retryTimer?.invalidate()
+        retryTimer = nil
         topologyTimer?.invalidate()
+        stopMonitoringBrightness()
         // ドックの再認識で画面構成が連続して変わることがある。
         topologyTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { [weak self] _ in
             self?.topologyTimer = nil
@@ -159,6 +174,7 @@ final class MelatoninModel: ObservableObject {
 
     private func refresh() {
         retryTimer?.invalidate()
+        retryTimer = nil
         guard !isSleeping, topologyTimer == nil else { return }
         let current = rules.active(
             lidClosed: sensor.listening ? sensor.closed : nil,
@@ -166,10 +182,71 @@ final class MelatoninModel: ObservableObject {
             connected: connected
         )
         if activity != current { activity = current }
+        updateBrightnessMonitoring()
+        apply(attempt: 0)
+    }
+
+    // 減光ルールが適用されている間は内蔵画面の輝度変化を監視し、外部画面と同期して明るくなっても0%を維持する。
+    private func updateBrightnessMonitoring() {
+        guard activity.isDimming, !isSleeping, topologyTimer == nil, hardware.available else {
+            stopMonitoringBrightness()
+            return
+        }
+        let observing = hardware.observeBrightness(of: hardware.builtInPanel())
+        let interval = observing ? observedGuardInterval : fallbackGuardInterval
+        if let guardTimer, guardTimer.isValid, abs(guardTimer.timeInterval - interval) < 0.01 {
+            return
+        }
+        guardTimer?.invalidate()
+        let timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+            self?.enforceDimmingIfNeeded(allowThrottle: false)
+        }
+        timer.tolerance = interval * 0.2
+        guardTimer = timer
+    }
+
+    private func stopMonitoringBrightness() {
+        guardTimer?.invalidate()
+        guardTimer = nil
+        hardware.stopObserving()
+    }
+
+    private func brightnessChanged() {
+        enforceDimmingIfNeeded(allowThrottle: true)
+    }
+
+    private func enforceDimmingIfNeeded(allowThrottle: Bool) {
+        guard activity.isDimming, !isSleeping, topologyTimer == nil, hardware.available else { return }
+        guard let panel = hardware.builtInPanel(), panel.canAdjustBrightness else {
+            updateBrightnessMonitoring()
+            return
+        }
+        updateBrightnessMonitoring()
+
+        guard let current = try? hardware.read(panel) else { return }
+        if current == 0 {
+            if !dimmed || retryTimer != nil {
+                apply(attempt: 0)
+            }
+            return
+        }
+
+        if allowThrottle {
+            let now = ProcessInfo.processInfo.systemUptime
+            if now - lastEnforcementWrite < enforcementCooldown {
+                if retryTimer == nil {
+                    retry(attempt: 0)
+                }
+                return
+            }
+        }
+
         apply(attempt: 0)
     }
 
     private func apply(attempt: Int) {
+        retryTimer?.invalidate()
+        retryTimer = nil
         guard hardware.available else {
             message = Copy.brightnessUnavailable.text
             return
@@ -188,7 +265,17 @@ final class MelatoninModel: ObservableObject {
                 if !dimmed { logger.info("内蔵画面の輝度0%を確認") }
                 message = Copy.brightnessZero.text
                 dimmed = true
-            case .verifying, .waitingForDisplay:
+            case .verifying:
+                if dim {
+                    lastEnforcementWrite = ProcessInfo.processInfo.systemUptime
+                }
+                message = dim ? Copy.adjustingBrightness.text : Copy.restoringBrightness.text
+                if attempt < retryDelays.count {
+                    retry(attempt: attempt)
+                } else {
+                    message = Copy.waitingForDisplay.text
+                }
+            case .waitingForDisplay:
                 message = dim ? Copy.adjustingBrightness.text : Copy.restoringBrightness.text
                 if attempt < retryDelays.count {
                     retry(attempt: attempt)
@@ -204,7 +291,9 @@ final class MelatoninModel: ObservableObject {
     }
 
     private func retry(attempt: Int) {
+        retryTimer?.invalidate()
         retryTimer = Timer.scheduledTimer(withTimeInterval: retryDelays[attempt], repeats: false) { [weak self] _ in
+            self?.retryTimer = nil
             self?.apply(attempt: attempt + 1)
         }
     }

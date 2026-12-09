@@ -27,6 +27,8 @@ struct BrightnessSessionTests {
         try run("閉じる・開く・重複通知") { try $0.testCloseReopenAndDuplicateNotifications() }
         try run("再起動時の復元と対象画面の照合") { try $0.testRestartRecoversOriginalValueAndAvoidsWritingAnotherPanel() }
         try run("画面スリープ・書き込み失敗時の復元") { try $0.testSleepingDisplayIsDeferredAndWriteFailureKeepsOriginalValue() }
+        try run("減光中に外部から輝度変更されても0%へ戻し元の値を維持") { try $0.testReDimsAfterExternalBrightnessChangeKeepsOriginalValue() }
+        try run("0%開始後の輝度変更では元の値として誤保存しない") { try $0.testReDimsFromZeroBaselineWithoutRecordingBumpedValue() }
         try run("選択した外部画面だけを識別") { try $0.testOnlySelectedExternalDisplayMatches() }
         try run("複数条件の解除まで0%を保持") { try $0.testOverlappingRulesRestoreOnlyAfterFinalCondition() }
         try run("無効なルールと再起動後の設定") { try $0.testDisabledRulesAndPersistence() }
@@ -92,6 +94,49 @@ struct BrightnessSessionTests {
         try expectEqual(try session.synchronize(dim: false), .verifying)
         try expectEqual(try session.synchronize(dim: false), .ready)
         try expectEqual(hardware.writes, [0, 0.25])
+    }
+
+    func testReDimsAfterExternalBrightnessChangeKeepsOriginalValue() throws {
+        let hardware = SimulatedHardware()
+        let session = BrightnessSession(hardware: hardware, recoveryFile: recovery)
+        try expectEqual(try session.synchronize(dim: true), .verifying)
+        try expectEqual(try session.synchronize(dim: true), .dimmed)
+        try expectEqual(session.saved?.value, 0.25)
+
+        // 外部ディスプレイとの輝度同期などで内蔵画面が明るくなった状態を再現する。
+        hardware.value = 0.6
+        try expectEqual(try session.synchronize(dim: true), .verifying)
+        try expectEqual(try session.synchronize(dim: true), .dimmed)
+        try expectEqual(session.saved?.value, 0.25)
+
+        try expectEqual(try session.synchronize(dim: false), .verifying)
+        try expectEqual(try session.synchronize(dim: false), .ready)
+        try expectEqual(hardware.writes, [0, 0, 0.25])
+        try expectEqual(hardware.value, 0.25)
+    }
+
+    func testReDimsFromZeroBaselineWithoutRecordingBumpedValue() throws {
+        let hardware = SimulatedHardware()
+        hardware.value = 0
+        let session = BrightnessSession(hardware: hardware, recoveryFile: recovery)
+
+        try expectEqual(try session.synchronize(dim: true), .dimmed)
+        expectNil(session.saved)
+
+        hardware.value = 0.4
+        try expectEqual(try session.synchronize(dim: true), .verifying)
+        try expectEqual(try session.synchronize(dim: true), .dimmed)
+        expectNil(session.saved)
+        try expectEqual(hardware.writes, [0])
+
+        try expectEqual(try session.synchronize(dim: false), .ready)
+        try expectEqual(hardware.writes, [0])
+        try expectEqual(hardware.value, 0)
+
+        // ルール解除後にユーザーが輝度を上げてから再度ルール適用したときは新しい値を保存する。
+        hardware.value = 0.5
+        try expectEqual(try session.synchronize(dim: true), .verifying)
+        try expectEqual(session.saved?.value, 0.5)
     }
 
     func testOnlySelectedExternalDisplayMatches() throws {

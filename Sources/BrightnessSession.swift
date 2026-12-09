@@ -9,6 +9,8 @@ final class BrightnessSession {
     private let hardware: BrightnessHardware
     private let recoveryFile: URL
     private(set) var saved: SavedBrightness?
+    // すでに0%の状態で減光ルールが有効になった場合、途中の一時的な輝度変化を元の値として保存しない。
+    private var zeroBaselinePanel: UUID?
 
     init(hardware: BrightnessHardware, recoveryFile: URL) {
         self.hardware = hardware
@@ -22,7 +24,10 @@ final class BrightnessSession {
 
     // 描画できない間は現在値や書き込み結果を確定せず、開いたあとに復元する。
     func synchronize(dim: Bool) throws -> Outcome {
-        if !dim && saved == nil { return .ready }
+        if !dim {
+            zeroBaselinePanel = nil
+            if saved == nil { return .ready }
+        }
         guard let panel = hardware.builtInPanel(), panel.canAdjustBrightness else {
             return .waitingForDisplay
         }
@@ -31,8 +36,13 @@ final class BrightnessSession {
         if dim {
             if let saved {
                 guard saved.display == panel.uuid else { return .waitingForDisplay }
+            } else if let zeroBaselinePanel {
+                guard zeroBaselinePanel == panel.uuid else { return .waitingForDisplay }
             } else {
-                if current == 0 { return .dimmed }
+                if current == 0 {
+                    zeroBaselinePanel = panel.uuid
+                    return .dimmed
+                }
                 let entry = SavedBrightness(display: panel.uuid, value: current)
                 try FileManager.default.createDirectory(
                     at: recoveryFile.deletingLastPathComponent(),
